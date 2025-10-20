@@ -1,20 +1,3 @@
-# import requests as rq
-
-# def web_Crawler(url):
-#     headers = {
-#         "User-Agent": "Mozilla/5.0 (Windows NT 11.0; Win64; x64) "
-#                       "AppleWebKit/537.36 (KHTML, like Gecko) "
-#                       "Chrome/120.0.0.0 Safari/537.36"
-#     }
-#     response = rq.get(url, headers= headers)
-#     if response.status_code == 200:
-#         print(response.status_code)
-#         print(response.text)
-#     else:
-#         print("Failed to connect!")
-    
-# web_Crawler("https://www.geeksforgeeks.org/python/python-program-crawl-web-page-get-frequent-words/")
-
 from links import link
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
