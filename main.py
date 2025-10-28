@@ -39,9 +39,9 @@ try:
         )
 
     while page_height > 0:
-        driver.execute_script("window.scrollBy(0, 40000)")
+        driver.execute_script("window.scrollBy(0, 750)")
         time.sleep(5)
-        page_height -= 40000
+        page_height -= 750
 except Exception as e:
     print("Scrolling Failed:", e)
 
