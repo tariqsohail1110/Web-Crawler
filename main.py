@@ -14,24 +14,37 @@ service = Service("E:/Personal/Work/Important Folders/chromedriver-win64/chromed
 driver = webdriver.Chrome(service=service, options=options)
 
 driver.maximize_window()
-driver.get(link)
+try:
+    driver.get(link)
+except Exception as e:
+    print("URL not Found:", e)
 driver.implicitly_wait(20)
 
-action = ActionChains(driver)
-move = driver.find_element(By.LINK_TEXT, "Documentation")
-action.move_to_element(move).click().perform()
-driver.implicitly_wait(20)
+try:
+    action = ActionChains(driver)
+    move = driver.find_element(By.LINK_TEXT, "Documentation")
+    action.move_to_element(move).click().perform()
+    driver.implicitly_wait(20)
 
-move = driver.find_element(By.LINK_TEXT, "Python")
-action.move_to_element(move).click().perform()
+    move = driver.find_element(By.LINK_TEXT, "Python")
+    action.move_to_element(move).click().perform()
+except Exception as e:
+    print("Element not Found:", e)
 
-page_height = driver.execute_script(
-        "return Math.max(document.body.scrollHeight, document.body.offsetHeight, "
-        "document.documentElement.clientHeight, document.documentElement.scrollHeight, "
-        "document.documentElement.offsetHeight);"
-    )
+try:
+    page_height = driver.execute_script(
+            "return Math.max(document.body.scrollHeight, document.body.offsetHeight, "
+            "document.documentElement.clientHeight, document.documentElement.scrollHeight, "
+            "document.documentElement.offsetHeight);"
+        )
 
-while page_height > 0:
-    driver.execute_script("window.scrollBy(0, 750)")
-    time.sleep(20)
-    page_height -= 750
+    while page_height > 0:
+        driver.execute_script("window.scrollBy(0, 40000)")
+        time.sleep(5)
+        page_height -= 40000
+except Exception as e:
+    print("Scrolling Failed:", e)
+
+finally:
+    print("Crawling Completed")
+    driver.quit()
